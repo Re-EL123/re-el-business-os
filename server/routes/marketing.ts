@@ -1,11 +1,11 @@
 import { Hono } from 'hono';
-import { authenticate, requirePermission } from '../core/auth';
-import { ok, idParam, type AppEnv } from '../core/http';
-import { rows } from '../core/db';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody } from './helpers';
-import { markContentPublished, marketingDashboard } from '../services/marketing-service';
-import { analyticsStatus, calendarStatus } from '../integrations/calendar';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ok, idParam, type AppEnv } from '../core/http.js';
+import { rows } from '../core/db.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody } from './helpers.js';
+import { markContentPublished, marketingDashboard } from '../services/marketing-service.js';
+import { analyticsStatus, calendarStatus } from '../integrations/calendar.js';
 
 export function createMarketingRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
@@ -15,14 +15,14 @@ export function createMarketingRouter(): Hono<AppEnv> {
 
   app.get('/content/:id/full', requirePermission('marketing.content.read', 'marketing.*'), async (c) => {
     const id = idParam(c);
-    const { row } = await import('../core/db');
+    const { row } = await import('../core/db.js');
     const content = await row<any>(
       `select ci.*, u.full_name as owner_name, ca.name as campaign_name
        from content_items ci left join profiles u on u.id = ci.owner_id
        left join marketing_campaigns ca on ca.id = ci.campaign_id
        where ci.id = $1 and ci.deleted_at is null`, [id],
     );
-    if (!content) throw (await import('../core/errors')).ApiError.notFound('Content item');
+    if (!content) throw (await import('../core/errors.js')).ApiError.notFound('Content item');
     const publications = await rows<any>(`select * from content_publications where content_item_id = $1 order by created_at desc`, [id]);
     const calendar = await rows<any>(`select * from content_calendar where content_item_id = $1 order by scheduled_date asc`, [id]);
     const assets = await rows<any>(`select ca.*, ba.name as asset_name, ba.asset_type from content_assets ca left join brand_assets ba on ba.id = ca.brand_asset_id where ca.content_item_id = $1`, [id]);

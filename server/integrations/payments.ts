@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
-import { ApiError } from '../core/errors';
-import { env, isProduction } from '../core/env';
+import { ApiError } from '../core/errors.js';
+import { env, isProduction } from '../core/env.js';
 
 export interface PaymentGatewayStatus {
   payfast: { configured: boolean; missing: string[] };

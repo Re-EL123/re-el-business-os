@@ -1,12 +1,12 @@
 import { Hono } from 'hono';
-import { authenticate, requirePermission } from '../core/auth';
-import { ok, idParam, type AppEnv } from '../core/http';
-import { rows } from '../core/db';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody } from './helpers';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ok, idParam, type AppEnv } from '../core/http.js';
+import { rows } from '../core/db.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody } from './helpers.js';
 import {
   operationsDashboard, completeRenewal, getTicketFull, addTicketMessage, updateTicketStatus, updateServiceRequestStatus,
-} from '../services/operations-service';
+} from '../services/operations-service.js';
 
 export function createOperationsRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();

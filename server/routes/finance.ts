@@ -1,18 +1,18 @@
 import { Hono } from 'hono';
-import { authenticate, requirePermission } from '../core/auth';
-import { ApiError } from '../core/errors';
-import { ok, idParam, periodFromQuery, type AppEnv } from '../core/http';
-import { row, rows, query } from '../core/db';
-import { env } from '../core/env';
-import { writeAudit } from '../core/audit';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody, pdfResponse } from './helpers';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ApiError } from '../core/errors.js';
+import { ok, idParam, periodFromQuery, type AppEnv } from '../core/http.js';
+import { row, rows, query } from '../core/db.js';
+import { env } from '../core/env.js';
+import { writeAudit } from '../core/audit.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody, pdfResponse } from './helpers.js';
 import {
   createInvoiceDraft, updateInvoiceDraft, issueInvoice, sendInvoice, cancelInvoice, getInvoiceFull, invoicePdf,
   recordPayment, verifyPayment, failPayment, createCreditNote, issueCreditNote, approveExpense, runRecurringBilling,
   financeDashboard, agedReceivables, profitAndLoss, vatReport,
-} from '../services/finance-service';
-import { buildPayfastPayment, createYocoCheckout, paymentsStatus, verifyPayfastItn, verifyYocoWebhook } from '../integrations/payments';
+} from '../services/finance-service.js';
+import { buildPayfastPayment, createYocoCheckout, paymentsStatus, verifyPayfastItn, verifyYocoWebhook } from '../integrations/payments.js';
 
 export function createFinanceRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();

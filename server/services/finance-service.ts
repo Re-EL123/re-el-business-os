@@ -1,15 +1,15 @@
-import { ApiError } from '../core/errors';
-import { query, row, rows, withTransaction } from '../core/db';
-import { writeAudit } from '../core/audit';
-import { hasPermission } from '../core/auth';
-import { round2, type Ctx } from '../core/http';
-import type { AuthContext } from '../core/types';
-import { env } from '../core/env';
-import { calculateDocumentLines, deriveInvoiceStatus, addDays, isoDate, effectiveTaxRate, type RawLineInput } from './finance-calc';
-import { sendEmail, textToHtml } from '../integrations/email';
-import { generateBusinessPdf, loadPdfOrg } from '../integrations/pdf';
-import { createActivity, createNotification } from './notify';
-import { startWorkflowExecution, type WorkflowRecord } from './automation-engine';
+import { ApiError } from '../core/errors.js';
+import { query, row, rows, withTransaction } from '../core/db.js';
+import { writeAudit } from '../core/audit.js';
+import { hasPermission } from '../core/auth.js';
+import { round2, type Ctx } from '../core/http.js';
+import type { AuthContext } from '../core/types.js';
+import { env } from '../core/env.js';
+import { calculateDocumentLines, deriveInvoiceStatus, addDays, isoDate, effectiveTaxRate, type RawLineInput } from './finance-calc.js';
+import { sendEmail, textToHtml } from '../integrations/email.js';
+import { generateBusinessPdf, loadPdfOrg } from '../integrations/pdf.js';
+import { createActivity, createNotification } from './notify.js';
+import { startWorkflowExecution, type WorkflowRecord } from './automation-engine.js';
 
 async function nextNumber(key: string): Promise<string> {
   const r = await row<{ n: string }>(`select app.next_document_number($1) as n`, [key]);

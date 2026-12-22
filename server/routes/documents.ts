@@ -1,13 +1,13 @@
 import { Hono } from 'hono';
-import { authenticate, requirePermission } from '../core/auth';
-import { ApiError } from '../core/errors';
-import { ok, idParam, type AppEnv } from '../core/http';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody } from './helpers';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ApiError } from '../core/errors.js';
+import { ok, idParam, type AppEnv } from '../core/http.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody } from './helpers.js';
 import {
   requestDocumentUpload, registerDocument, getDocumentFull, documentDownloadUrl, archiveDocument, documentsStorageInfo, localDriverAllowed,
-} from '../services/documents-service';
-import { localGet, localPut, verifyLocalDownloadToken } from '../integrations/storage';
+} from '../services/documents-service.js';
+import { localGet, localPut, verifyLocalDownloadToken } from '../integrations/storage.js';
 
 export function createDocumentsRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();

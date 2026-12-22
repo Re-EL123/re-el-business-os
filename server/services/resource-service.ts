@@ -1,10 +1,10 @@
-import { ApiError } from '../core/errors';
-import { query, row, rows, withTransaction } from '../core/db';
-import { writeAudit } from '../core/audit';
-import { hasPermission } from '../core/auth';
-import type { AuthContext } from '../core/types';
-import type { Ctx } from '../core/http';
-import { tableConfig, LABEL_COLUMNS, SOFT_DELETE_TABLES, type TableConfig } from '../resources/registry';
+import { ApiError } from '../core/errors.js';
+import { query, row, rows, withTransaction } from '../core/db.js';
+import { writeAudit } from '../core/audit.js';
+import { hasPermission } from '../core/auth.js';
+import type { AuthContext } from '../core/types.js';
+import type { Ctx } from '../core/http.js';
+import { tableConfig, LABEL_COLUMNS, SOFT_DELETE_TABLES, type TableConfig } from '../resources/registry.js';
 
 export interface ColumnMeta {
   name: string;
@@ -448,7 +448,7 @@ export async function getResource(table: string, auth: AuthContext, id: string, 
 function emitEvent(c: Ctx | undefined, trigger: 'record_created' | 'record_updated' | 'record_deleted', table: string, record: any, before: any, auth: AuthContext) {
   if (!c) return;
   // Dynamic import avoids a circular dependency between resource service and automation engine.
-  import('./automation-engine')
+  import('./automation-engine.js')
     .then((mod) => mod.dispatchRecordEvent({ trigger, table, record, before, auth, c }))
     .catch((err) => console.error('[automation] dispatch failed', (err as Error).message));
 }

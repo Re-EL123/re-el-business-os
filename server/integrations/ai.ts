@@ -1,4 +1,4 @@
-import { env } from '../core/env';
+import { env } from '../core/env.js';
 
 export type AiProviderKey = 'openai' | 'anthropic' | 'google' | 'openai_compatible';
 

@@ -1,14 +1,14 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { authenticate, requirePermission } from '../core/auth';
-import { ok, idParam, parseBody, type AppEnv } from '../core/http';
-import { rows, row } from '../core/db';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody } from './helpers';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ok, idParam, parseBody, type AppEnv } from '../core/http.js';
+import { rows, row } from '../core/db.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody } from './helpers.js';
 import {
   isSuppressed, convertProspect, prepareOutreachMessage, approveOutreachMessage, sendOutreachMessage, recordOutreachEvent, outreachDashboard,
-} from '../services/outreach-service';
-import { whatsappStatus } from '../integrations/whatsapp';
+} from '../services/outreach-service.js';
+import { whatsappStatus } from '../integrations/whatsapp.js';
 
 export function createOutreachRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
@@ -54,7 +54,7 @@ export function createOutreachRouter(): Hono<AppEnv> {
        left join outreach_sequences s on s.id = m.sequence_id left join profiles u on u.id = m.prepared_by left join profiles a on a.id = m.approved_by
        where m.id = $1`, [id],
     );
-    if (!message) throw (await import('../core/errors')).ApiError.notFound('Outreach message');
+    if (!message) throw (await import('../core/errors.js')).ApiError.notFound('Outreach message');
     const events = await rows<any>(`select * from outreach_events where message_id = $1 order by occurred_at asc`, [id]);
     const suppression = await isSuppressed(message.channel === 'email' ? message.recipient : null, message.channel === 'whatsapp' ? message.recipient : null);
     return ok(c, { ...message, events, suppression });
@@ -68,7 +68,7 @@ export function createOutreachRouter(): Hono<AppEnv> {
   });
 
   app.get('/channels/status', requirePermission('outreach.messages.read', 'outreach.*'), async (c) => {
-    const email = (await import('../integrations/email')).emailProviderStatus();
+    const email = (await import('../integrations/email.js')).emailProviderStatus();
     const wa = whatsappStatus();
     return ok(c, {
       email: { configured: email.configured, provider: email.provider, from: email.fromAddress, missing: email.missing },

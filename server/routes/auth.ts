@@ -1,13 +1,13 @@
 import type { Hono } from 'hono';
 import { z } from 'zod';
-import { ok, parseBody, type AppEnv, type Ctx } from '../core/http';
-import { ApiError } from '../core/errors';
-import { authMode, isProduction } from '../core/env';
-import { query, row } from '../core/db';
-import { writeAudit } from '../core/audit';
+import { ok, parseBody, type AppEnv, type Ctx } from '../core/http.js';
+import { ApiError } from '../core/errors.js';
+import { authMode, isProduction } from '../core/env.js';
+import { query, row } from '../core/db.js';
+import { writeAudit } from '../core/audit.js';
 import {
   authenticate, issueLocalToken, loadAuthContext, sha256, supabaseSignIn, supabaseRefresh, supabaseSignOut, supabaseRecover, verifyTokenForMode,
-} from '../core/auth';
+} from '../core/auth.js';
 
 function bearer(c: Ctx): string {
   const h = c.req.header('authorization') || '';

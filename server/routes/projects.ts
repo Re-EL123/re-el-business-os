@@ -1,12 +1,12 @@
 import { Hono } from 'hono';
-import { authenticate, requirePermission } from '../core/auth';
-import { ApiError } from '../core/errors';
-import { ok, idParam, type AppEnv } from '../core/http';
-import { row, rows } from '../core/db';
-import { writeAudit } from '../core/audit';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody } from './helpers';
-import { createProject, updateTaskStatus, setTaskProgress, projectOverview, projectsDashboard } from '../services/projects-service';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ApiError } from '../core/errors.js';
+import { ok, idParam, type AppEnv } from '../core/http.js';
+import { row, rows } from '../core/db.js';
+import { writeAudit } from '../core/audit.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody } from './helpers.js';
+import { createProject, updateTaskStatus, setTaskProgress, projectOverview, projectsDashboard } from '../services/projects-service.js';
 
 export function createProjectsRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();

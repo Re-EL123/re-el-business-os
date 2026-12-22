@@ -1,10 +1,10 @@
-import { query, row, rows } from '../core/db';
-import { env } from '../core/env';
-import { writeAudit, recordSystemEvent } from '../core/audit';
-import type { AuthContext } from '../core/types';
-import type { Ctx } from '../core/http';
-import { tableConfig } from '../resources/registry';
-import { createActivity, createNotification, createTaskRecord, resolveRecipient } from './notify';
+import { query, row, rows } from '../core/db.js';
+import { env } from '../core/env.js';
+import { writeAudit, recordSystemEvent } from '../core/audit.js';
+import type { AuthContext } from '../core/types.js';
+import type { Ctx } from '../core/http.js';
+import { tableConfig } from '../resources/registry.js';
+import { createActivity, createNotification, createTaskRecord, resolveRecipient } from './notify.js';
 
 export interface WorkflowRecord {
   id: string;

@@ -1,16 +1,16 @@
-import { ApiError } from '../core/errors';
-import { query, row, rows, withTransaction } from '../core/db';
-import { writeAudit } from '../core/audit';
-import { hasPermission } from '../core/auth';
-import { round2, type Ctx } from '../core/http';
-import type { AuthContext } from '../core/types';
-import { env } from '../core/env';
-import { calculateDocumentLines, addDays, isoDate, effectiveTaxRate, type RawLineInput } from './finance-calc';
-import { createInvoiceDraft } from './finance-service';
-import { sendEmail, textToHtml } from '../integrations/email';
-import { generateBusinessPdf, loadPdfOrg } from '../integrations/pdf';
-import { createActivity, createNotification, createTaskRecord } from './notify';
-import { buildContext, startWorkflowExecution, type WorkflowRecord } from './automation-engine';
+import { ApiError } from '../core/errors.js';
+import { query, row, rows, withTransaction } from '../core/db.js';
+import { writeAudit } from '../core/audit.js';
+import { hasPermission } from '../core/auth.js';
+import { round2, type Ctx } from '../core/http.js';
+import type { AuthContext } from '../core/types.js';
+import { env } from '../core/env.js';
+import { calculateDocumentLines, addDays, isoDate, effectiveTaxRate, type RawLineInput } from './finance-calc.js';
+import { createInvoiceDraft } from './finance-service.js';
+import { sendEmail, textToHtml } from '../integrations/email.js';
+import { generateBusinessPdf, loadPdfOrg } from '../integrations/pdf.js';
+import { createActivity, createNotification, createTaskRecord } from './notify.js';
+import { buildContext, startWorkflowExecution, type WorkflowRecord } from './automation-engine.js';
 
 function assertPerm(auth: AuthContext | null, perm: string): void {
   if (auth && !hasPermission(auth, perm)) throw ApiError.forbidden(`You do not have permission to perform this action (requires ${perm}).`);

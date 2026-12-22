@@ -1,12 +1,12 @@
 import type { Hono } from 'hono';
-import type { AppEnv, Ctx } from '../core/http';
-import { ok, paginated, idParam } from '../core/http';
-import { ApiError } from '../core/errors';
-import { hasPermission } from '../core/auth';
-import { moduleTables, tableConfig, type ModuleKey } from '../resources/registry';
+import type { AppEnv, Ctx } from '../core/http.js';
+import { ok, paginated, idParam } from '../core/http.js';
+import { ApiError } from '../core/errors.js';
+import { hasPermission } from '../core/auth.js';
+import { moduleTables, tableConfig, type ModuleKey } from '../resources/registry.js';
 import {
   listResource, getResource, createResource, updateResource, deleteResource, resourceOptions, getResourceMeta,
-} from '../services/resource-service';
+} from '../services/resource-service.js';
 
 /** Parse helper: query params for list endpoints. */
 export function queryRecord(c: Ctx): Record<string, string> {

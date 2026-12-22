@@ -1,29 +1,29 @@
-import { ApiError } from '../core/errors';
-import { query, row, rows, withTransaction } from '../core/db';
-import { writeAudit, recordSystemEvent } from '../core/audit';
-import { hasPermission, supabaseInvite, supabaseAdminUpdateUser } from '../core/auth';
-import { authMode, env, isProduction } from '../core/env';
-import type { AuthContext } from '../core/types';
-import type { Ctx } from '../core/http';
-import { tableConfig, MODULE_LABELS } from '../resources/registry';
-import { createResource, clearMetaCache } from './resource-service';
-import { emailProviderStatus, testEmailProvider } from '../integrations/email';
-import { storageStatus, testStorage } from '../integrations/storage';
-import { aiStatus } from '../integrations/ai';
-import { calendarStatus, analyticsStatus } from '../integrations/calendar';
-import { paymentsStatus } from '../integrations/payments';
-import { whatsappStatus } from '../integrations/whatsapp';
-import { enqueueJob, processJobs, ensurePeriodicJobs, listJobTypes } from '../jobs/processor';
-import { financeDashboard, agedReceivables, profitAndLoss, vatReport } from './finance-service';
-import { salesDashboard } from './sales-service';
-import { crmDashboard } from './crm-service';
-import { projectsDashboard } from './projects-service';
-import { marketingDashboard } from './marketing-service';
-import { outreachDashboard } from './outreach-service';
-import { operationsDashboard } from './operations-service';
-import { aiDashboard } from './ai-service';
-import { communicationsDashboard } from './communications-service';
-import { unreadNotificationCount } from './communications-service';
+import { ApiError } from '../core/errors.js';
+import { query, row, rows, withTransaction } from '../core/db.js';
+import { writeAudit, recordSystemEvent } from '../core/audit.js';
+import { hasPermission, supabaseInvite, supabaseAdminUpdateUser } from '../core/auth.js';
+import { authMode, env, isProduction } from '../core/env.js';
+import type { AuthContext } from '../core/types.js';
+import type { Ctx } from '../core/http.js';
+import { tableConfig, MODULE_LABELS } from '../resources/registry.js';
+import { createResource, clearMetaCache } from './resource-service.js';
+import { emailProviderStatus, testEmailProvider } from '../integrations/email.js';
+import { storageStatus, testStorage } from '../integrations/storage.js';
+import { aiStatus } from '../integrations/ai.js';
+import { calendarStatus, analyticsStatus } from '../integrations/calendar.js';
+import { paymentsStatus } from '../integrations/payments.js';
+import { whatsappStatus } from '../integrations/whatsapp.js';
+import { enqueueJob, processJobs, ensurePeriodicJobs, listJobTypes } from '../jobs/processor.js';
+import { financeDashboard, agedReceivables, profitAndLoss, vatReport } from './finance-service.js';
+import { salesDashboard } from './sales-service.js';
+import { crmDashboard } from './crm-service.js';
+import { projectsDashboard } from './projects-service.js';
+import { marketingDashboard } from './marketing-service.js';
+import { outreachDashboard } from './outreach-service.js';
+import { operationsDashboard } from './operations-service.js';
+import { aiDashboard } from './ai-service.js';
+import { communicationsDashboard } from './communications-service.js';
+import { unreadNotificationCount } from './communications-service.js';
 
 function assertPerm(auth: AuthContext, perm: string): void {
   if (!hasPermission(auth, perm)) throw ApiError.forbidden(`You do not have permission to perform this action (requires ${perm}).`);
@@ -548,7 +548,7 @@ export async function runCsvImport(auth: AuthContext, input: { import_type: stri
     });
     try {
       if (record.id && hasPermission(auth, `${cfg.perm}.update`)) {
-        const { updateResource } = await import('./resource-service');
+        const { updateResource } = await import('./resource-service.js');
         const id = String(record.id);
         delete record.id;
         await updateResource(cfg.table, auth, id, record, c);

@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { authenticate, requirePermission } from '../core/auth';
-import { ok, parseBody, idParam, type AppEnv } from '../core/http';
-import { mountResourceRoutes } from './resource-routes';
-import { convertLead, recalculateLeadScore, crmDashboard } from '../services/crm-service';
-import { rows } from '../core/db';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ok, parseBody, idParam, type AppEnv } from '../core/http.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { convertLead, recalculateLeadScore, crmDashboard } from '../services/crm-service.js';
+import { rows } from '../core/db.js';
 
 export function createCrmRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
@@ -74,7 +74,7 @@ export function createCrmRouter(): Hono<AppEnv> {
       source: z.string().max(80).optional(),
       estimated_value: z.coerce.number().nonnegative().optional(),
     }));
-    const { createResource } = await import('../services/resource-service');
+    const { createResource } = await import('../services/resource-service.js');
     const record = { ...body, email: body.email || null, status: 'New' };
     const created = await createResource('leads', c.get('auth'), record, c, 'crm');
     return ok(c, created, {}, 201);

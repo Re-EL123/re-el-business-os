@@ -1,13 +1,13 @@
-import { ApiError } from '../core/errors';
-import { query, row, rows, withTransaction } from '../core/db';
-import { writeAudit } from '../core/audit';
-import { hasPermission } from '../core/auth';
-import { round2, type Ctx } from '../core/http';
-import type { AuthContext } from '../core/types';
-import { env } from '../core/env';
-import { addDays, isoDate } from './finance-calc';
-import { createTaskRecord } from './notify';
-import { startWorkflowExecution, type WorkflowRecord } from './automation-engine';
+import { ApiError } from '../core/errors.js';
+import { query, row, rows, withTransaction } from '../core/db.js';
+import { writeAudit } from '../core/audit.js';
+import { hasPermission } from '../core/auth.js';
+import { round2, type Ctx } from '../core/http.js';
+import type { AuthContext } from '../core/types.js';
+import { env } from '../core/env.js';
+import { addDays, isoDate } from './finance-calc.js';
+import { createTaskRecord } from './notify.js';
+import { startWorkflowExecution, type WorkflowRecord } from './automation-engine.js';
 
 function assertPerm(auth: AuthContext, perm: string): void {
   if (!hasPermission(auth, perm)) throw ApiError.forbidden(`You do not have permission to perform this action (requires ${perm}).`);

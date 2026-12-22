@@ -2,7 +2,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { readFile, readdir, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import type { Db, QueryResult } from './types';
+import type { Db, QueryResult } from './types.js';
 
 /**
  * Local development / test database powered by PGlite (real PostgreSQL compiled to WASM).

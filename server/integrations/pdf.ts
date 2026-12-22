@@ -305,7 +305,7 @@ export async function generateBusinessPdf(input: PdfDocumentInput): Promise<Uint
 
 /** Load organisation branding/contact details for PDF headers. */
 export async function loadPdfOrg(): Promise<PdfOrg> {
-  const { row } = await import('../core/db');
+  const { row } = await import('../core/db.js');
   const org = await row<PdfOrg>(`select * from organisations order by created_at asc limit 1`).catch(() => null);
   return {
     name: org?.name || 'Re-EL Branding & Technologies',

@@ -1,14 +1,14 @@
 import { Hono } from 'hono';
-import { authenticate, requirePortal } from '../core/auth';
-import { ok, idParam, type AppEnv } from '../core/http';
-import { jsonBody, pdfResponse } from './helpers';
+import { authenticate, requirePortal } from '../core/auth.js';
+import { ok, idParam, type AppEnv } from '../core/http.js';
+import { jsonBody, pdfResponse } from './helpers.js';
 import {
   portalBootstrap, portalDashboard, portalProjects, portalProjectDetail, portalDeliverableDecision,
   portalQuotations, portalQuotationDetail, portalAcceptQuotation, portalProposals, portalProposalDetail, portalAcceptProposal,
   portalInvoices, portalInvoiceDetail, portalReceipts, portalTickets, portalCreateTicket, portalTicketDetail, portalReplyTicket,
   portalServiceRequests, portalCreateServiceRequest, portalDocuments, portalDocumentDownload, portalSubmitFeedback, portalUpdateProfile,
   quotationPdf, proposalPdf, invoicePdf,
-} from '../services/portal-service';
+} from '../services/portal-service.js';
 
 /**
  * Client portal API. Mounted by the system function under /api/v1/system/portal.

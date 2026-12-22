@@ -1,7 +1,7 @@
 import type { Context, MiddlewareHandler } from 'hono';
 import { z } from 'zod';
-import { ApiError, normaliseError } from './errors';
-import type { AuthContext } from './types';
+import { ApiError, normaliseError } from './errors.js';
+import type { AuthContext } from './types.js';
 
 export interface AppEnv {
   Variables: {
@@ -43,7 +43,7 @@ export async function apiErrorHandler(err: Error, c: Ctx): Promise<Response> {
   if (info.status >= 500) {
     console.error(`[api] ${requestId} ${c.req.method} ${c.req.path} -> ${info.status} ${info.code}`, err);
     try {
-      const { recordSystemEvent } = await import('./audit');
+      const { recordSystemEvent } = await import('./audit.js');
       await recordSystemEvent('error', 'api', `${c.req.method} ${c.req.path}: ${err?.message ?? 'Unknown error'}`, { request_id: requestId, code: info.code });
     } catch {
       /* ignore */

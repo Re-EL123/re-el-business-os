@@ -1,7 +1,7 @@
 import type { Context } from 'hono';
-import { query } from './db';
-import type { AppEnv, Ctx } from './http';
-import type { AuthContext } from './types';
+import { query } from './db.js';
+import type { AppEnv, Ctx } from './http.js';
+import type { AuthContext } from './types.js';
 
 export interface AuditInput {
   action: string;

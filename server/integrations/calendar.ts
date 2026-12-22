@@ -1,5 +1,5 @@
-import { ApiError } from '../core/errors';
-import { env } from '../core/env';
+import { ApiError } from '../core/errors.js';
+import { env } from '../core/env.js';
 
 export function calendarStatus(): { configured: boolean; missing: string[] } {
   const missing: string[] = [];

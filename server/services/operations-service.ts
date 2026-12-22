@@ -1,10 +1,10 @@
-import { ApiError } from '../core/errors';
-import { query, row, rows, withTransaction } from '../core/db';
-import { writeAudit } from '../core/audit';
-import { hasPermission } from '../core/auth';
-import type { Ctx } from '../core/http';
-import type { AuthContext } from '../core/types';
-import { createNotification } from './notify';
+import { ApiError } from '../core/errors.js';
+import { query, row, rows, withTransaction } from '../core/db.js';
+import { writeAudit } from '../core/audit.js';
+import { hasPermission } from '../core/auth.js';
+import type { Ctx } from '../core/http.js';
+import type { AuthContext } from '../core/types.js';
+import { createNotification } from './notify.js';
 
 function assertPerm(auth: AuthContext, perm: string): void {
   if (!hasPermission(auth, perm)) throw ApiError.forbidden(`You do not have permission to perform this action (requires ${perm}).`);

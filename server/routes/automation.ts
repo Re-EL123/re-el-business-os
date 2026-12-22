@@ -1,16 +1,16 @@
 import { Hono } from 'hono';
-import { authenticate, requirePermission, requireWorkerSecret } from '../core/auth';
-import { ApiError } from '../core/errors';
-import { ok, idParam, type AppEnv } from '../core/http';
-import { row, rows } from '../core/db';
-import { writeAudit } from '../core/audit';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody } from './helpers';
+import { authenticate, requirePermission, requireWorkerSecret } from '../core/auth.js';
+import { ApiError } from '../core/errors.js';
+import { ok, idParam, type AppEnv } from '../core/http.js';
+import { row, rows } from '../core/db.js';
+import { writeAudit } from '../core/audit.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody } from './helpers.js';
 import {
   decideWorkflowApproval, processDateTriggers, processOverdueInvoices, startWorkflowExecution, validateWorkflowDefinition,
   executeExecution, buildContext, type WorkflowRecord,
-} from '../services/automation-engine';
-import { processJobs } from '../jobs/processor';
+} from '../services/automation-engine.js';
+import { processJobs } from '../jobs/processor.js';
 
 export function createAutomationRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();

@@ -1,11 +1,11 @@
 import { Hono } from 'hono';
-import { authenticate, requirePermission } from '../core/auth';
-import { ApiError } from '../core/errors';
-import { ok, idParam, type AppEnv } from '../core/http';
-import { row, rows, query } from '../core/db';
-import { writeAudit } from '../core/audit';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody } from './helpers';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ApiError } from '../core/errors.js';
+import { ok, idParam, type AppEnv } from '../core/http.js';
+import { row, rows, query } from '../core/db.js';
+import { writeAudit } from '../core/audit.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody } from './helpers.js';
 
 export function createHrRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();

@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
-import type { AppEnv } from '../core/http';
-import { apiErrorHandler, corsMiddleware, notFoundHandler, requestIdMiddleware, requestLoggerMiddleware, securityHeadersMiddleware } from '../core/http';
+import type { AppEnv } from '../core/http.js';
+import { apiErrorHandler, corsMiddleware, notFoundHandler, requestIdMiddleware, requestLoggerMiddleware, securityHeadersMiddleware } from '../core/http.js';
 
 /**
  * Vercel rewrites cannot preserve sub-paths when routing to a function root, so

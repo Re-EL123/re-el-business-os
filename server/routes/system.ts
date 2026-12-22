@@ -1,17 +1,17 @@
 import { Hono } from 'hono';
-import { authenticate, requirePermission } from '../core/auth';
-import { ApiError } from '../core/errors';
-import { ok, idParam, periodFromQuery, type AppEnv } from '../core/http';
-import { row, rows } from '../core/db';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody, intParam } from './helpers';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ApiError } from '../core/errors.js';
+import { ok, idParam, periodFromQuery, type AppEnv } from '../core/http.js';
+import { row, rows } from '../core/db.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody, intParam } from './helpers.js';
 import {
   systemHealth, integrationStatusSummary, systemBootstrap, listUsers, inviteUser, updateUser, setUserRoles,
   linkClientUser, unlinkClientUser, listRoles, createRole, updateRole, deleteRole, getOrganisation, updateOrganisation,
   listSettings, updateSetting, listIntegrations, updateIntegration, testIntegration, listJobs, enqueueAdminJob, runJobsNow,
   cancelJob, runCsvImport, requestExport, getExport, globalSearch, executiveDashboard, reportsOverview, backupInfo, resetMetadataCache,
-} from '../services/system-service';
-import { createPortalRouter } from './portal';
+} from '../services/system-service.js';
+import { createPortalRouter } from './portal.js';
 
 /** Public liveness handler. No configuration details or business data are exposed. */
 export const publicHealthHandler = async (c: any) => {

@@ -1,5 +1,5 @@
-import { ApiError } from '../core/errors';
-import { round2 } from '../core/http';
+import { ApiError } from '../core/errors.js';
+import { round2 } from '../core/http.js';
 
 export interface RawLineInput {
   service_id?: string | null;

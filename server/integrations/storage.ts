@@ -3,8 +3,8 @@ import { mkdir, readFile, writeFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, HeadBucketCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { ApiError } from '../core/errors';
-import { env, isProduction, isVercel } from '../core/env';
+import { ApiError } from '../core/errors.js';
+import { env, isProduction, isVercel } from '../core/env.js';
 
 export interface StorageStatus {
   configured: boolean;

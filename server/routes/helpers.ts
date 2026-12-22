@@ -1,5 +1,5 @@
-import type { Ctx } from '../core/http';
-import { ApiError } from '../core/errors';
+import type { Ctx } from '../core/http.js';
+import { ApiError } from '../core/errors.js';
 
 /** Read a JSON body without schema validation (services perform their own validation). */
 export async function jsonBody(c: Ctx): Promise<Record<string, any>> {

@@ -1,7 +1,7 @@
 import { serve } from '@hono/node-server';
-import { createDevApp } from './app';
-import { closeDb, getDb } from './core/db';
-import { ensurePeriodicJobs, processJobs } from './jobs/processor';
+import { createDevApp } from './app.js';
+import { closeDb, getDb } from './core/db.js';
+import { ensurePeriodicJobs, processJobs } from './jobs/processor.js';
 
 const port = Number(process.env.PORT ?? 8787);
 const app = createDevApp();

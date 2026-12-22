@@ -1,21 +1,21 @@
 import { Hono } from 'hono';
-import type { AppEnv } from './core/http';
-import { apiErrorHandler, corsMiddleware, notFoundHandler, requestIdMiddleware, requestLoggerMiddleware, securityHeadersMiddleware } from './core/http';
-import { mountAuthRoutes } from './routes/auth';
-import { createCrmRouter } from './routes/crm';
-import { createSalesRouter } from './routes/sales';
-import { createOutreachRouter } from './routes/outreach';
-import { createMarketingRouter } from './routes/marketing';
-import { createProjectsRouter } from './routes/projects';
-import { createOperationsRouter } from './routes/operations';
-import { createFinanceRouter } from './routes/finance';
-import { createCommunicationsRouter } from './routes/communications';
-import { createDocumentsRouter } from './routes/documents';
-import { createHrRouter } from './routes/hr';
-import { createKnowledgeRouter } from './routes/knowledge';
-import { createAiRouter } from './routes/ai';
-import { createAutomationRouter } from './routes/automation';
-import { createSystemRouter, publicHealthHandler } from './routes/system';
+import type { AppEnv } from './core/http.js';
+import { apiErrorHandler, corsMiddleware, notFoundHandler, requestIdMiddleware, requestLoggerMiddleware, securityHeadersMiddleware } from './core/http.js';
+import { mountAuthRoutes } from './routes/auth.js';
+import { createCrmRouter } from './routes/crm.js';
+import { createSalesRouter } from './routes/sales.js';
+import { createOutreachRouter } from './routes/outreach.js';
+import { createMarketingRouter } from './routes/marketing.js';
+import { createProjectsRouter } from './routes/projects.js';
+import { createOperationsRouter } from './routes/operations.js';
+import { createFinanceRouter } from './routes/finance.js';
+import { createCommunicationsRouter } from './routes/communications.js';
+import { createDocumentsRouter } from './routes/documents.js';
+import { createHrRouter } from './routes/hr.js';
+import { createKnowledgeRouter } from './routes/knowledge.js';
+import { createAiRouter } from './routes/ai.js';
+import { createAutomationRouter } from './routes/automation.js';
+import { createSystemRouter, publicHealthHandler } from './routes/system.js';
 
 /**
  * Local development API server. Mounts every module under several prefixes so the

@@ -1,17 +1,17 @@
 import { Hono } from 'hono';
-import { authenticate, requirePermission } from '../core/auth';
-import { ApiError } from '../core/errors';
-import { ok, idParam, type AppEnv } from '../core/http';
-import { row, rows } from '../core/db';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody, intParam } from './helpers';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ApiError } from '../core/errors.js';
+import { ok, idParam, type AppEnv } from '../core/http.js';
+import { row, rows } from '../core/db.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody, intParam } from './helpers.js';
 import {
   createEmailDraft, createEmailFromTemplate, updateEmailDraft, approveEmail, sendEmailMessage, logEmailDelivery,
   listMyNotifications, markNotificationRead, markAllNotificationsRead, unreadNotificationCount,
   createMeeting, unifiedCalendar, addDiscussionReply, communicationsDashboard,
-} from '../services/communications-service';
-import { emailProviderStatus, testEmailProvider } from '../integrations/email';
-import { calendarStatus } from '../integrations/calendar';
+} from '../services/communications-service.js';
+import { emailProviderStatus, testEmailProvider } from '../integrations/email.js';
+import { calendarStatus } from '../integrations/calendar.js';
 
 export function createCommunicationsRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();

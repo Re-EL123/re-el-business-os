@@ -1,5 +1,5 @@
-import { row, rows } from '../core/db';
-import { env } from '../core/env';
+import { row, rows } from '../core/db.js';
+import { env } from '../core/env.js';
 
 export interface NotifyInput {
   userId?: string | null;

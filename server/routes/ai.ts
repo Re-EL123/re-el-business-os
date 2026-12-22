@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
-import { authenticate, requirePermission } from '../core/auth';
-import { ok, idParam, type AppEnv } from '../core/http';
-import { row, rows, query } from '../core/db';
-import { mountResourceRoutes } from './resource-routes';
-import { jsonBody, intParam } from './helpers';
-import { aiChat, aiDashboard, aiStatusSummary, decideAiApproval, getConversationFull, listAiApprovals, runAgent, toolDefinitionsForAgent } from '../services/ai-service';
+import { authenticate, requirePermission } from '../core/auth.js';
+import { ok, idParam, type AppEnv } from '../core/http.js';
+import { row, rows, query } from '../core/db.js';
+import { mountResourceRoutes } from './resource-routes.js';
+import { jsonBody, intParam } from './helpers.js';
+import { aiChat, aiDashboard, aiStatusSummary, decideAiApproval, getConversationFull, listAiApprovals, runAgent, toolDefinitionsForAgent } from '../services/ai-service.js';
 
 export function createAiRouter(): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
@@ -39,8 +39,8 @@ export function createAiRouter(): Hono<AppEnv> {
   app.post('/conversations/:id/archive', requirePermission('ai.assistant.use', 'ai.*'), async (c) => {
     const id = idParam(c);
     const convo = await row<any>(`select * from ai_conversations where id = $1`, [id]);
-    if (!convo) throw (await import('../core/errors')).ApiError.notFound('Conversation');
-    if (convo.user_id !== c.get('auth').userId) throw (await import('../core/errors')).ApiError.forbidden('You can only archive your own conversations.');
+    if (!convo) throw (await import('../core/errors.js')).ApiError.notFound('Conversation');
+    if (convo.user_id !== c.get('auth').userId) throw (await import('../core/errors.js')).ApiError.forbidden('You can only archive your own conversations.');
     const updated = await row<any>(`update ai_conversations set status = 'archived' where id = $1 returning *`, [id]);
     return ok(c, updated);
   });
@@ -82,7 +82,7 @@ export function createAiRouter(): Hono<AppEnv> {
     const execution = await row<any>(
       `select e.*, a.name as agent_name, p.full_name as user_name from ai_executions e left join ai_agents a on a.id = e.agent_id left join profiles p on p.id = e.user_id where e.id = $1`, [id],
     );
-    if (!execution) throw (await import('../core/errors')).ApiError.notFound('AI execution');
+    if (!execution) throw (await import('../core/errors.js')).ApiError.notFound('AI execution');
     const toolCalls = await rows<any>(`select * from ai_tool_calls where execution_id = $1 order by created_at asc`, [id]);
     const approvals = await rows<any>(`select * from ai_approvals where execution_id = $1 order by created_at asc`, [id]);
     return ok(c, { ...execution, tool_calls: toolCalls, approvals });

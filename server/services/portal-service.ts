@@ -1,13 +1,13 @@
-import { ApiError } from '../core/errors';
-import { query, row, rows, withTransaction } from '../core/db';
-import { writeAudit } from '../core/audit';
-import type { Ctx } from '../core/http';
-import type { AuthContext } from '../core/types';
-import { getQuotationFull, acceptQuotation, markQuotationViewed, quotationPdf, getProposalFull, acceptProposal, proposalPdf } from './sales-service';
-import { getInvoiceFull, invoicePdf } from './finance-service';
-import { getTicketFull } from './operations-service';
-import { createDownloadUrl } from '../integrations/storage';
-import { createNotification, resolveRecipient } from './notify';
+import { ApiError } from '../core/errors.js';
+import { query, row, rows, withTransaction } from '../core/db.js';
+import { writeAudit } from '../core/audit.js';
+import type { Ctx } from '../core/http.js';
+import type { AuthContext } from '../core/types.js';
+import { getQuotationFull, acceptQuotation, markQuotationViewed, quotationPdf, getProposalFull, acceptProposal, proposalPdf } from './sales-service.js';
+import { getInvoiceFull, invoicePdf } from './finance-service.js';
+import { getTicketFull } from './operations-service.js';
+import { createDownloadUrl } from '../integrations/storage.js';
+import { createNotification, resolveRecipient } from './notify.js';
 
 function portalContext(auth: AuthContext) {
   if (!auth.clientCompanyIds.length) throw ApiError.forbidden('A client portal account is required to access this resource.', 'PORTAL_ACCESS_DENIED');

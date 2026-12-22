@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
 import { SignJWT, jwtVerify } from 'jose';
 import type { MiddlewareHandler } from 'hono';
-import { ApiError } from './errors';
-import { authMode, env, isProduction } from './env';
-import { query, row } from './db';
-import { writeAudit } from './audit';
-import type { AppEnv } from './http';
-import type { AuthContext } from './types';
+import { ApiError } from './errors.js';
+import { authMode, env, isProduction } from './env.js';
+import { query, row } from './db.js';
+import { writeAudit } from './audit.js';
+import type { AppEnv } from './http.js';
+import type { AuthContext } from './types.js';
 
 const LOCAL_FALLBACK_SECRET = 'reel-local-dev-secret-change-me-not-for-production';
 

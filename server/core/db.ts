@@ -1,8 +1,8 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { Pool, type PoolClient } from 'pg';
-import { env, isProduction, isVercel } from './env';
-import { ApiError } from './errors';
-import type { Db, QueryResult } from './types';
+import { env, isProduction, isVercel } from './env.js';
+import { ApiError } from './errors.js';
+import type { Db, QueryResult } from './types.js';
 
 let pool: Pool | null = null;
 let testDb: Db | null = null;
@@ -94,7 +94,7 @@ export async function getDb(): Promise<Db> {
   }
   // Dynamically resolved so serverless bundlers do not include the local PGlite engine.
   const modulePath = ['./local-db'].join('');
-  const mod = (await import(/* @vite-ignore */ modulePath)) as typeof import('./local-db');
+  const mod = (await import(/* @vite-ignore */ modulePath)) as typeof import('./local-db.js');
   return mod.getLocalDb();
 }
 

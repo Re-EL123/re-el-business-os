@@ -1,13 +1,13 @@
-import { row, rows, withTransaction, query } from '../core/db';
-import { ApiError } from '../core/errors';
-import { recordSystemEvent } from '../core/audit';
-import { env } from '../core/env';
-import type { AuthContext } from '../core/types';
-import type { Db } from '../core/types';
-import { sendEmail, textToHtml } from '../integrations/email';
-import { processDateTriggers, processOverdueInvoices } from '../services/automation-engine';
-import { runRecurringBilling } from '../services/finance-service';
-import { tableConfig } from '../resources/registry';
+import { row, rows, withTransaction, query } from '../core/db.js';
+import { ApiError } from '../core/errors.js';
+import { recordSystemEvent } from '../core/audit.js';
+import { env } from '../core/env.js';
+import type { AuthContext } from '../core/types.js';
+import type { Db } from '../core/types.js';
+import { sendEmail, textToHtml } from '../integrations/email.js';
+import { processDateTriggers, processOverdueInvoices } from '../services/automation-engine.js';
+import { runRecurringBilling } from '../services/finance-service.js';
+import { tableConfig } from '../resources/registry.js';
 
 export interface JobRecord {
   id: string;
