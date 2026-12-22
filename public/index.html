@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Re-EL Business OS</title>
+  <meta name="description" content="Re-EL Business OS — integrated business management and operations platform for Re-EL Branding & Technologies." />
+  <link rel="icon" type="image/png" href="/assets/branding/reel-business-os-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/branding/reel-business-os-logo.png" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+</head>
+<body>
+<div x-data="shell" x-init="boot()" x-cloak>
+
+  <!-- ============================ Sign in ============================ -->
+  <template x-if="!ready">
+    <div class="auth-page">
+      <div class="auth-hero">
+        <div>
+          <img src="/assets/branding/reel-business-os-logo.png" alt="Re-EL Business OS" />
+          <h1>Run the whole business<br />from <span>one place.</span></h1>
+          <p>Customers, sales, projects, finance, marketing, support, documents, people, automation and AI — connected, auditable and secure.</p>
+        </div>
+        <div class="small" style="color:#8fa0c8">Re-EL Branding &amp; Technologies · Re-EL Business OS v1.0</div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="card">
+            <div class="row mb-3" style="gap:10px">
+              <img src="/assets/branding/reel-business-os-logo.png" alt="" style="width:42px;height:42px;border-radius:10px" />
+              <div>
+                <div class="strong">Sign in</div>
+                <div class="small muted" x-text="authCfg.auth_mode === 'supabase' ? 'Use your Re-EL account' : 'Local development sign-in'"></div>
+              </div>
+            </div>
+
+            <template x-if="loginError">
+              <div class="callout callout--danger mb-2" x-text="loginError"></div>
+            </template>
+
+            <form @submit.prevent="submitLogin()" class="stack">
+              <div class="field">
+                <label for="login-email">Email address</label>
+                <input id="login-email" type="email" autocomplete="username" x-model="loginEmail" placeholder="you@company.com" />
+              </div>
+              <div class="field" x-show="authCfg.auth_mode === 'supabase'">
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" autocomplete="current-password" x-model="loginPassword" />
+              </div>
+              <button class="btn btn--primary btn--block" type="submit" :disabled="loggingIn">
+                <span x-show="!loggingIn">Sign in</span><span x-show="loggingIn">Signing in…</span>
+              </button>
+            </form>
+
+            <template x-if="authCfg.local_login_available">
+              <div class="dev-accounts">
+                <div class="small muted">Development accounts (email only, seeded data):</div>
+                <template x-for="account in devAccounts" :key="account.email">
+                  <button type="button" class="dev-account" @click="fillAccount(account.email)">
+                    <strong x-text="account.label"></strong>
+                    <span x-text="account.email"></span>
+                    <span style="margin-left:auto" x-text="account.desc"></span>
+                  </button>
+                </template>
+              </div>
+            </template>
+
+            <div class="small muted mt-3">
+              <template x-if="authCfg.auth_mode === 'supabase'"><span>Forgot your password? Contact your administrator or use the recovery link sent to your email.</span></template>
+              <template x-if="authCfg.auth_mode !== 'supabase'"><span>Local mode: no password is required in development. Supabase Auth is used in production.</span></template>
+            </div>
+          </div>
+          <div class="small muted mt-3" style="text-align:center"><a href="portal.html">Client portal sign in →</a></div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- ============================ App shell ============================ -->
+  <template x-if="ready">
+    <div class="app-shell">
+      <template x-if="sidebarOpen"><div class="sidebar-backdrop" @click="toggleSidebar()"></div></template>
+      <aside class="sidebar" :class="{ 'sidebar--open': sidebarOpen }">
+        <div class="sidebar__brand">
+          <img src="/assets/branding/reel-business-os-logo.png" alt="Re-EL" />
+          <div>
+            <div class="sidebar__brand-name">Re-EL Business OS</div>
+            <div class="sidebar__brand-sub">Branding &amp; Technologies</div>
+          </div>
+        </div>
+        <nav class="sidebar__nav" x-html="navHtml"></nav>
+        <div class="sidebar__footer">
+          <div><strong x-text="profile?.full_name || user?.fullName"></strong></div>
+          <div x-text="user?.roles?.slice(0, 2).join(' · ')"></div>
+          <div class="mt-1" x-text="org?.name || 'Re-EL Branding & Technologies'"></div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <button class="icon-btn topbar__menu" @click="toggleSidebar()" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+          <div class="topbar__crumbs">
+            <span x-text="route.module === 'overview' ? 'Overview' : (navModules.find(m => m.key === route.module)?.label || route.module)"></span>
+            <span>/</span>
+            <strong x-text="sectionTitle()"></strong>
+          </div>
+          <div class="topbar__spacer"></div>
+          <button class="topbar__search" @click="openPalette()">
+            <i data-lucide="search"></i><span>Search everything…</span><kbd>⌘K</kbd>
+          </button>
+          <button class="icon-btn" @click="location.hash = '#/overview/notifications'" title="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="icon-btn__badge" x-show="unread > 0" x-text="unread"></span>
+          </button>
+          <button class="icon-btn" @click="logoutNow()" title="Sign out"><i data-lucide="log-out"></i></button>
+          <div class="avatar" x-text="(profile?.full_name || user?.fullName || '?').split(' ').map(p => p[0]).slice(0,2).join('').toUpperCase()"></div>
+        </header>
+
+        <main class="content">
+          <div x-show="loadingView" class="loading-block"><span class="spinner"></span> Loading…</div>
+          <div x-html="viewHtml"></div>
+        </main>
+      </div>
+    </div>
+  </template>
+
+  <!-- ============================ Action modal ============================ -->
+  <template x-if="action">
+    <div class="overlay" @click.self="closeAction()">
+      <div class="modal">
+        <div class="modal__head">
+          <div class="modal__title" x-text="action.title"></div>
+          <div style="flex:1"></div>
+          <button class="icon-btn" @click="closeAction()"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal__body">
+          <p class="muted small" x-show="action.description" x-text="action.description"></p>
+          <div class="callout callout--danger mb-2" x-show="action.error" x-text="action.error"></div>
+          <div class="form-grid">
+            <template x-for="field in action.fields" :key="field.name">
+              <div class="field" :class="{ 'field--full': field.type === 'textarea' }">
+                <label x-text="field.label + (field.required ? ' *' : '')"></label>
+
+                <template x-if="field.type === 'textarea'">
+                  <textarea rows="4" x-model="action.values[field.name]"></textarea>
+                </template>
+                <template x-if="field.type === 'select'">
+                  <select x-model="action.values[field.name]">
+                    <option value="">Select…</option>
+                    <template x-for="opt in (field.options || [])" :key="typeof opt === 'string' ? opt : opt.value">
+                      <option :value="typeof opt === 'string' ? opt : opt.value" x-text="typeof opt === 'string' ? opt : opt.label"></option>
+                    </template>
+                  </select>
+                </template>
+                <template x-if="field.type === 'checkbox'">
+                  <label class="checkbox"><input type="checkbox" x-model="action.values[field.name]" /><span>Yes</span></label>
+                </template>
+                <template x-if="field.type === 'number'">
+                  <input type="number" step="any" x-model="action.values[field.name]" />
+                </template>
+                <template x-if="field.type === 'date'">
+                  <input type="date" x-model="action.values[field.name]" />
+                </template>
+                <template x-if="!field.type || field.type === 'text'">
+                  <input type="text" x-model="action.values[field.name]" :placeholder="field.placeholder || ''" />
+                </template>
+
+                <div class="field__hint" x-show="field.hint" x-text="field.hint"></div>
+              </div>
+            </template>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button class="btn" @click="closeAction()">Cancel</button>
+          <button class="btn btn--primary" :disabled="action.saving" @click="runAction()">
+            <span x-show="!action.saving">Confirm</span><span x-show="action.saving">Working…</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- ============================ Result modal ============================ -->
+  <template x-if="result">
+    <div class="overlay" @click.self="closeResult()">
+      <div class="modal modal--wide">
+        <div class="modal__head">
+          <div class="modal__title" x-text="result.title"></div>
+          <div style="flex:1"></div>
+          <button class="icon-btn" @click="closeResult()"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal__body">
+          <div class="row mb-2" x-show="result.links.length">
+            <template x-for="link in result.links" :key="link.href">
+              <a class="btn btn--primary" :href="link.href" target="_blank" rel="noopener"><span x-text="link.label"></span></a>
+            </template>
+          </div>
+          <pre class="mono" style="max-height:50vh;overflow:auto;background:#f8fafc;padding:14px;border-radius:8px" x-text="result.json"></pre>
+        </div>
+        <div class="modal__foot"><button class="btn" @click="closeResult()">Close</button></div>
+      </div>
+    </div>
+  </template>
+
+  <!-- ============================ Command palette ============================ -->
+  <template x-if="paletteOpen">
+    <div class="overlay" @click.self="closePalette()" style="padding-top:10vh">
+      <div class="palette">
+        <div class="palette__input">
+          <i data-lucide="search"></i>
+          <input placeholder="Search pages and records…" x-model="paletteQuery" x-init="$el.focus()" />
+          <kbd>ESC</kbd>
+        </div>
+        <div class="palette__results">
+          <template x-for="(item, idx) in paletteItems()" :key="item.href + idx">
+            <div class="palette__item" @click="goPalette(item.href)">
+              <span class="pill" x-text="item.group"></span>
+              <span x-text="item.label"></span>
+            </div>
+          </template>
+          <div class="empty" x-show="paletteItems().length === 0">No matches.</div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- ============================ Toasts ============================ -->
+  <div class="toasts">
+    <template x-for="toast in toasts" :key="toast.id">
+      <div class="toast" :class="'toast--' + toast.type">
+        <span x-text="toast.message" style="flex:1"></span>
+        <button class="toast__close" @click="dismissToast(toast.id)">✕</button>
+      </div>
+    </template>
+  </div>
+</div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

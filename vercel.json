@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install",
+  "functions": {
+    "api/*.ts": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    { "source": "/api/v1/auth/:path*", "destination": "/api/auth?__p=:path*" },
+    { "source": "/api/v1/crm/:path*", "destination": "/api/crm?__p=:path*" },
+    { "source": "/api/v1/sales/:path*", "destination": "/api/sales?__p=:path*" },
+    { "source": "/api/v1/outreach/:path*", "destination": "/api/outreach?__p=:path*" },
+    { "source": "/api/v1/projects/:path*", "destination": "/api/projects?__p=:path*" },
+    { "source": "/api/v1/finance/:path*", "destination": "/api/finance?__p=:path*" },
+    { "source": "/api/v1/marketing/:path*", "destination": "/api/marketing?__p=:path*" },
+    { "source": "/api/v1/operations/:path*", "destination": "/api/operations?__p=:path*" },
+    { "source": "/api/v1/communications/:path*", "destination": "/api/communications?__p=:path*" },
+    { "source": "/api/v1/ai/:path*", "destination": "/api/ai?__p=:path*" },
+    { "source": "/api/v1/automation/:path*", "destination": "/api/automation?__p=:path*" },
+    { "source": "/api/v1/documents/:path*", "destination": "/api/system?__m=documents&__p=:path*" },
+    { "source": "/api/v1/hr/:path*", "destination": "/api/system?__m=hr&__p=:path*" },
+    { "source": "/api/v1/knowledge/:path*", "destination": "/api/system?__m=knowledge&__p=:path*" },
+    { "source": "/api/v1/system/:path*", "destination": "/api/system?__p=:path*" },
+    { "source": "/api/health", "destination": "/api/system?__p=health" },
+    { "source": "/portal", "destination": "/portal.html" },
+    { "source": "/portal/:path*", "destination": "/portal.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

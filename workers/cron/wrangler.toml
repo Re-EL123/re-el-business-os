@@ -1,0 +1,11 @@
+name = "reel-business-os-cron"
+main = "index.ts"
+compatibility_date = "2024-12-01"
+
+# Runs every 5 minutes. Keep the interval aligned with the job processor's retry/backoff.
+[triggers]
+crons = ["*/5 * * * *"]
+
+# APP_URL and WORKER_SECRET are set with `wrangler secret put` (never committed).
+[vars]
+JOB_BATCH_LIMIT = "15"
